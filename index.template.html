@@ -15,9 +15,9 @@
   </head>
   <body>
     <div class="content">
-      <h1>Agon VDP installer</h1>
-      <p>This web installer is available in browsers with Web Serial support, such as Google Chrome or Microsoft Edge. Please see the <a href="documentation.html">documentation</a> for other installation methods.</p>
-      <fieldset class="radios">
+      <h1>AGON VDP installer</h1>
+      <p><span id="support-message">Your browser does not support installing things on ESP devices. Use Mozilla Firefox, Google Chrome, Microsoft Edge or Google Chrome on Android.</span> Please see the <a href="documentation.html">documentation</a> for other installation methods.</p>
+      <fieldset class="radios" hidden>
         <legend>Select firmware:</legend>
         <!--RELEASES-->
         <p class="button-row">
@@ -25,11 +25,19 @@
         </p>
       </fieldset>
 
-      <div class="footer">
+      <div class="footer" hidden>
           Agon VDP installer is powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>
       </div>
     </div>
     <script>
+      // ESP Web Tools supports Web Serial and its WebUSB fallback.
+      if (window.isSecureContext && ("serial" in navigator || "usb" in navigator)) {
+        document.querySelector("#support-message").textContent =
+          "This web installer is available in browsers with Web Serial support, such as Google Chrome or Microsoft Edge.";
+        document.querySelector(".radios").hidden = false;
+        document.querySelector(".footer").hidden = false;
+      }
+
       document.querySelectorAll('input[name="type"]').forEach(radio =>
         radio.addEventListener("change", () => {
           const button = document.querySelector('esp-web-install-button');
