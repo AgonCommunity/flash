@@ -66,7 +66,8 @@ def publish(folder, key, title, version, image):
     ])
     (target / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(title, version, len(image))
-    return f'<label><input type="radio" name="type" value="{key}"> {html.escape(title)}</label>'
+    label = title if key == "recovery" else f"{title} {version}"
+    return f'<label><input type="radio" name="type" value="{key}"> {html.escape(label)}</label>'
 
 
 def main():
@@ -78,7 +79,7 @@ def main():
         for release in releases(VDP):
             tag = release["tag_name"]
             key = "vdp-" + hashlib.sha256(tag.encode()).hexdigest()[:16]
-            choices.append(publish(folder, key, "AgonCommunity VDP " + tag, tag, merge(release)))
+            choices.append(publish(folder, key, "AgonCommunity VDP", tag, merge(release)))
             links.append(f'<li><a download href="firmware/{key}/merged.bin">AgonCommunity VDP {html.escape(tag)}</a></li>')
         recovery = json.loads(fetch(f"https://api.github.com/repos/{RECOVERY}/releases/latest"))
         radio = publish(folder, "recovery", "Agon recovery utility", recovery["tag_name"], asset(recovery, "merged.bin"))
