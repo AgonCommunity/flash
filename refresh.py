@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 
-SITE = Path(__file__).resolve().parent / "site"
+SITE = Path(__file__).resolve().parent
 VDP = os.getenv("VDP_REPOSITORY") or "AgonPlatform/agon-vdp"
 RECOVERY = "AgonCommunity/agon-recovery"
 
@@ -70,7 +70,7 @@ def publish(folder, key, title, version, image):
 
 
 def main():
-    with tempfile.TemporaryDirectory(dir=SITE.parent) as tmp:
+    with tempfile.TemporaryDirectory(dir=SITE) as tmp:
         folder = Path(tmp) / "firmware"
         folder.mkdir()
         choices = []
@@ -83,9 +83,9 @@ def main():
         recovery = json.loads(fetch(f"https://api.github.com/repos/{RECOVERY}/releases/latest"))
         radio = publish(folder, "recovery", "Agon recovery utility", recovery["tag_name"], asset(recovery, "merged.bin"))
         choices.append(f'<hr>{radio} (<a href="https://github.com/{RECOVERY}#preparation">requirements</a>)')
-        template = (SITE.parent / "index.template.html").read_text()
+        template = (SITE / "index.template.html").read_text()
         page = template.replace("<!--RELEASES-->", "\n".join(choices))
-        guide = (SITE.parent / "documentation.template.html").read_text()
+        guide = (SITE / "documentation.template.html").read_text()
         guide = guide.replace("<!--DOWNLOADS-->", "\n".join(links))
         old = SITE / "firmware"
         if old.exists():

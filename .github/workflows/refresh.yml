@@ -22,13 +22,17 @@ jobs:
         run: python3 refresh.py
       - name: Commit current firmware only
         run: |
-          git add -A site/firmware site/index.html site/documentation.html
+          git add -A firmware index.html documentation.html
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m 'Refresh Agon firmware catalog'
             git push origin HEAD:main
           fi
+      - name: Stage the public installer files
+        run: |
+          mkdir site
+          cp -R index.html documentation.html style.css media firmware site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
