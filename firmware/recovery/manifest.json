@@ -1,6 +1,6 @@
 {
   "name": "Agon recovery utility",
-  "version": "Latest",
+  "version": "",
   "builds": [
     {
       "chipFamily": "ESP32",

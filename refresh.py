@@ -82,7 +82,7 @@ def main():
             choices.append(publish(folder, key, "AgonCommunity VDP", tag, merge(release)))
             links.append(f'<li><a download href="firmware/{key}/merged.bin">AgonCommunity VDP {html.escape(tag)}</a></li>')
         recovery = json.loads(fetch(f"https://api.github.com/repos/{RECOVERY}/releases/latest"))
-        radio = publish(folder, "recovery", "Agon recovery utility", recovery["tag_name"], asset(recovery, "merged.bin"))
+        radio = publish(folder, "recovery", "Agon recovery utility", "", asset(recovery, "merged.bin"))
         choices.append(f'<hr>{radio} (<a href="https://github.com/{RECOVERY}#preparation">requirements</a>)')
         template = (SITE / "index.template.html").read_text()
         page = template.replace("<!--RELEASES-->", "\n".join(choices))
