@@ -1,0 +1,15 @@
+{
+  "name": "AgonCommunity VDP v2.14.1",
+  "version": "v2.14.1",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

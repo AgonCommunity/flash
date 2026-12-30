@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Agon VDP flashing guide</title>
+<link rel="stylesheet" href="style.css">
+<main class="content">
+<a href="./">← Agon VDP installer</a>
+<h1>Agon VDP binaries</h1>
+<p>The VDP firmware runs on the Agon’s ESP32. MOS runs on the eZ80 and needs a separate update.</p>
+<h2>Where can I find MOS binaries?</h2>
+<ul>
+<li><a href="https://github.com/AgonPlatform/agon-mos/releases/latest/download/MOS.bin">AgonPlatform MOS</a></li>
+<li><a href="https://github.com/breakintoprogram/agon-mos/releases/latest/download/MOS.bin">Quark MOS</a></li>
+</ul>
+<h2>Flashing VDP</h2>
+<p>Connect the Agon to your computer with a USB data cable that provides serial access to the ESP32. Close any application using that port.</p>
+<ol>
+<li>Open the <a href="./">web programmer</a> in Chrome or Edge on your computer.</li>
+<li>Select a VDP release, click Connect and choose the board’s serial port.</li>
+<li>Confirm the firmware in the installer and keep the board connected until flashing finishes.</li>
+</ol>
+<p>For MOS recovery, read the <a href="https://github.com/AgonCommunity/agon-recovery#preparation">recovery utility requirements</a> before selecting the utility.</p>
+<h2>Manual downloads</h2>
+<p>Choose one merged image for either method below. Save it as <code>merged.bin</code>.</p>
+<ul>
+<li><a download href="firmware/vdp-9d780eb0bf68444b/merged.bin">AgonCommunity VDP v2.16.0</a></li>
+<li><a download href="firmware/vdp-a436d0a5754d2db6/merged.bin">AgonCommunity VDP v2.15.0</a></li>
+<li><a download href="firmware/vdp-7ee71fd37c7cd036/merged.bin">AgonCommunity VDP v2.14.1</a></li>
+</ul>
+<h2>Using the original command-line scripts</h2>
+<p>Download the <a href="https://github.com/envenomator/envenomator.github.io/tree/master/firmware/agonplatform-v2.16.0">original flashing scripts</a>. Put the script and your chosen merged.bin in a new directory and open a terminal there. <strong>These scripts erase the entire ESP32 flash before writing.</strong> Back up any data you need first.</p>
+<h3>Windows</h3>
+<p>Place flash.bat and esptool.exe together with the image. Substitute your COM port for COM3.</p>
+<pre>.\flash.bat COM3 460800</pre>
+<h3>Unix</h3>
+<p>The script uses esptool.py. Install it in a virtual environment and replace /dev/ttyUSB0 with your serial port.</p>
+<pre>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install 'esptool&lt;5'
+chmod +x flash.sh
+./flash.sh /dev/ttyUSB0 460800</pre>
+<p>If the script has Windows line endings, run <code>dos2unix flash.sh</code> first.</p>
+<h2>Using the ESP Flash Download Tool on Windows</h2>
+<p>Experienced users can download the <a href="https://www.espressif.com/en/support/download/other-tools">Flash Download Tool from Espressif</a>. Incorrect addresses can prevent the board from booting.</p>
+<p>Select <strong>ESP32</strong> under ChipType.</p>
+<img src="media/flash-settings1.png" alt="ESP32 chip selection">
+<p>Leave WorkMode set to <strong>Develop</strong>.</p>
+<img src="media/flash-settings2.png" alt="Develop mode selection">
+<p>Select only <strong>merged.bin at 0x0</strong> for an image downloaded here. Check the box beside the file.</p>
+<p>If you obtained separate components from an upstream VDP release, use these three rows instead and check each box.</p>
+<table>
+<tr><th>File</th><th>Address</th></tr>
+<tr><td>bootloader.bin</td><td>0x1000</td></tr>
+<tr><td>partitions.bin</td><td>0x8000</td></tr>
+<tr><td>firmware.bin</td><td>0x10000</td></tr>
+</table>
+<p><img src="media/flash-tool.png" alt="Flash Download Tool showing the file selection and serial port controls"></p>
+<p>Use 40 MHz and DIO or QIO. Keep DoNotChgBin selected and avoid CombineBin and Default. Choose the serial port from the dropdown, press Start and wait for completion. Reset the board if necessary.</p>
+<footer class="footer">Adapted from the <a href="https://github.com/envenomator/envenomator.github.io#readme">original Agon VDP guide and screenshots</a>.</footer>
+</main>
+</html>

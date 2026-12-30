@@ -1,0 +1,15 @@
+{
+  "name": "Agon recovery utility",
+  "version": "Latest",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

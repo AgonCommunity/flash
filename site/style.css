@@ -1,0 +1,93 @@
+
+      body {
+        font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Ubuntu, sans-serif;
+        padding: 0;
+        margin: 0;
+        line-height: 1.4;
+      }
+      .content {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 12px;
+      }
+      fieldset {
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      legend {
+        font-weight: bold;
+        margin-bottom: 0.5em;
+      }
+      fieldset hr {
+        border: none;
+        border-top: 1px dashed #ccc;
+        width: 45%;
+        margin: 1em 0 1em 1.5em; /* indent left */
+      }
+      h2 {
+        margin-top: 2em;
+      }
+      h3 {
+        margin-top: 1.5em;
+      }
+      a {
+        color: #03a9f4;
+      }
+      .invisible {
+        visibility: hidden;
+      }
+      .hidden {
+        display: none;
+      }
+      esp-web-install-button[install-unsupported] {
+        visibility: inherit;
+      }
+      .content pre {
+        max-width: 100%;
+        overflow-y: auto;
+      }
+      .footer {
+        margin-top: 24px;
+        border-top: 1px solid #666;
+        padding-top: 16px;
+        text-align: center;
+        color: #666;
+        font-size: 0.8em;
+      }
+      .footer .initiative {
+        font-style: italic;
+        margin-top: 16px;
+      }
+      .footer a {
+        color: #666;
+      }
+      .footer a:hover {
+        text-decoration: underline;
+      }
+      table {
+        border-spacing: 0;
+      }
+      td {
+        padding: 8px;
+        border-bottom: 1px solid #ccc;
+      }
+      .radios li {
+        list-style: none;
+        line-height: 2em;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #333;
+          color: #fff;
+        }
+        a {
+          color: #58a6ff;
+        }
+      }
+    
+img { max-width:100%; height:auto }
+.radios label { line-height:2em }
+.radios label:has(input[value^="vdp"]) { display:block }
+@media (prefers-color-scheme:dark){ .footer,.footer a { color:#bbb } }

@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Agon VDP installer</title>
+    <meta
+      name="description"
+      content="Easily allow users to install Agon VDP firmware from a web browser"
+    />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+  </head>
+  <body>
+    <div class="content">
+      <h1>Agon VDP installer</h1>
+      <p>This web installer is available in browsers with Web Serial support, such as Google Chrome or Microsoft Edge. Please see the <a href="documentation.html">documentation</a> for other installation methods.</p>
+      <fieldset class="radios">
+        <legend>Select firmware:</legend>
+        <!--RELEASES-->
+        <p class="button-row">
+          <esp-web-install-button class="invisible"></esp-web-install-button>
+        </p>
+      </fieldset>
+
+      <div class="footer">
+          Agon VDP installer is powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll('input[name="type"]').forEach(radio =>
+        radio.addEventListener("change", () => {
+          const button = document.querySelector('esp-web-install-button');
+          button.manifest = `firmware/${radio.value}/manifest.json`;
+          button.classList.remove('invisible');
+        }
+      ));
+    </script>
+  </body>
+</html>
